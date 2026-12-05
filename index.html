@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121b2e">
+  <title>Milestone Escrow</title>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <div class="brand"><span class="mark" aria-hidden="true">M</span> Milestone Escrow</div>
+  <button id="wallet" class="outline" type="button">Cüzdan bağla</button>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Aşamalı ödeme<br>paneli<span>.</span></h1>
+    <p>Anlaşma oluştur, iş teslimlerini takip et ve aşama ödemelerini yönet.</p>
+  </section>
+  <section class="card connection">
+    <div><h2>Sözleşme bağlantısı</h2><p id="network">Cüzdan bağlı değil</p><p id="wallet-funds"></p></div>
+    <form id="connect-contract">
+      <label for="address">Sözleşme adresi</label>
+      <div class="inline"><input id="address" required placeholder="0x…" autocomplete="off" spellcheck="false"><button>Bağlan</button></div>
+    </form>
+  </section>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <div class="grid">
+    <section class="card">
+      <h2>Yeni anlaşma</h2>
+      <p>Tüm aşamaların tutarı anlaşma açılırken yatırılır.</p>
+      <form id="create">
+        <fieldset id="create-fields" disabled>
+          <label>Freelancer adresi<input name="freelancer" required placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+          <label>Hakem adresi<input name="arbiter" required placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+          <label>İnceleme süresi (saat)<input name="hours" type="number" min="1" max="876000" value="72" required></label>
+          <div class="section-head"><h3>Aşamalar</h3><button type="button" id="add" class="outline small">+ Aşama ekle</button></div>
+          <div id="rows"></div>
+          <div class="total"><span>Toplam yatırım</span><strong id="total">0</strong></div>
+          <button class="primary wide">Anlaşma oluştur</button>
+        </fieldset>
+      </form>
+    </section>
+    <div class="stack">
+      <section class="card">
+        <h2>Anlaşma takibi</h2>
+        <p id="deal-count">Sözleşmeye bağlanarak anlaşmaları görüntüle.</p>
+        <form id="lookup"><fieldset id="lookup-fields" disabled>
+          <label for="deal-id">Anlaşma numarası</label>
+          <div class="inline"><input id="deal-id" required inputmode="numeric" pattern="[0-9]+" placeholder="Örn. 0"><button>Görüntüle</button></div>
+        </fieldset></form>
+        <div id="deal"></div>
+      </section>
+      <section class="card balance">
+        <div><h2>Çekilebilir bakiye</h2><p id="balance">—</p></div>
+        <button id="withdraw" disabled>Çek</button>
+      </section>
+    </div>
+  </div>
+</main>
+<template id="row-template">
+  <div class="row">
+    <div class="section-head"><strong></strong><button type="button" class="outline small remove">Kaldır</button></div>
+    <div class="row-inputs">
+      <label>Tutar (yerel coin)<input class="amount" required inputmode="decimal" placeholder="0.00"></label>
+      <label>Son teslim (yerel saat)<input class="deadline" type="datetime-local" required></label>
+    </div>
+  </div>
+</template>
+<script type="module" src="/src.js"></script>
+</body>
+</html>
